@@ -1,0 +1,364 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 Waseem Anjum */
+
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bench: #e9dabb;
+  --bench-2: #dfcda8;
+  --tray: #f5ead3;
+  --ink: #2b1810;
+  --ink-2: #6b4e3a;
+  --line: #cdb78e;
+  --oxide: #68402a;
+  --oxide-2: #532f1d;
+  --tape-ink: #fff3dc;
+  --tape-dim: #d9b99c;
+  --steel: #c5cbcc;
+  --steel-2: #b1b9bb;
+  --steel-3: #99a3a6;
+  --steel-ink: #1f2a2e;
+  --grease: #be1e14;
+  --grease-tape: #ff6a52;
+  --splice: #f4f7f6;
+  --pick: #f1c453;
+  --pick-ink: #2b1810;
+  --focus: #1f5c8f;
+  --field: #fffaf0;
+  --ok: #3f6b2e;
+  --shade: rgb(43 24 16 / 0.42);
+  --lift: 0 1px 2px rgb(43 24 16 / 0.18), 0 10px 28px rgb(43 24 16 / 0.22);
+  --v0: #2f6690;
+  --v1: #4f7a3a;
+  --v2: #7b4b86;
+  --v3: #996000;
+  --v4: #2b7a78;
+  --v5: #a03d5e;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bench: #1b130e;
+  --bench-2: #140d09;
+  --tray: #271c15;
+  --ink: #f3e4cb;
+  --ink-2: #bfa88c;
+  --line: #43321f;
+  --oxide: #5e3b28;
+  --oxide-2: #462a1b;
+  --tape-ink: #f8e9cf;
+  --tape-dim: #cfac8e;
+  --steel: #3b4346;
+  --steel-2: #4a5458;
+  --steel-3: #637074;
+  --steel-ink: #e4eaea;
+  --grease: #ff7a66;
+  --grease-tape: #ff7a66;
+  --splice: #e3e9e9;
+  --pick: #e0af3d;
+  --pick-ink: #1b130e;
+  --focus: #8cc4ee;
+  --field: #150e0a;
+  --ok: #9ec98a;
+  --shade: rgb(0 0 0 / 0.6);
+  --lift: 0 0 0 1px #4a3826, 0 14px 34px rgb(0 0 0 / 0.55);
+  --v0: #37719c;
+  --v1: #4f7b3b;
+  --v2: #905a9c;
+  --v3: #966007;
+  --v4: #2d7774;
+  --v5: #b04a6c;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-bench: var(--bench);
+  --color-bench-2: var(--bench-2);
+  --color-tray: var(--tray);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-oxide: var(--oxide);
+  --color-oxide-2: var(--oxide-2);
+  --color-tape-ink: var(--tape-ink);
+  --color-tape-dim: var(--tape-dim);
+  --color-steel: var(--steel);
+  --color-steel-2: var(--steel-2);
+  --color-steel-3: var(--steel-3);
+  --color-steel-ink: var(--steel-ink);
+  --color-grease: var(--grease);
+  --color-splice: var(--splice);
+  --color-pick: var(--pick);
+  --color-pick-ink: var(--pick-ink);
+  --color-field: var(--field);
+  --color-ok: var(--ok);
+  --color-transparent: transparent;
+  --color-white: #fff;
+  --font-sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --text-sm: 12px;
+  --text-sm--line-height: 16px;
+  --text-base: 13px;
+  --text-base--line-height: 18px;
+  --text-lg: 16px;
+  --text-lg--line-height: 22px;
+  --text-xl: 22px;
+  --text-xl--line-height: 28px;
+  --radius-sm: 2px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --shadow-lift: var(--lift);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    background: var(--bench);
+    color: var(--ink);
+    font: 450 13px / 18px var(--font-sans);
+    font-optical-sizing: auto;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+  }
+  button,
+  [role="menuitem"],
+  [role="option"] {
+    cursor: default;
+  }
+  input,
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--pick);
+    color: var(--pick-ink);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--steel-3) transparent;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+/* Things that lie above the bench arrive quickly and leave at once. */
+.rise {
+  transition:
+    opacity 140ms ease-out,
+    transform 140ms ease-out;
+}
+.rise[data-starting-style] {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.rise[data-ending-style] {
+  opacity: 0;
+  transition-duration: 80ms;
+}
+
+/* ---- The tape ---------------------------------------------------------- */
+.strip {
+  position: absolute;
+  background: var(--oxide);
+  color: var(--tape-ink);
+  white-space: pre;
+}
+/* A faint edge along the top and bottom, as a real strip has. */
+.strip::before {
+  content: "";
+  position: absolute;
+  inset: 3px 0;
+  border-block: 1px solid var(--oxide-2);
+  pointer-events: none;
+}
+.strip[data-end] {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+.leader {
+  position: absolute;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border-radius: 1px;
+}
+.w[data-sel] {
+  background: var(--pick);
+  color: var(--pick-ink);
+}
+.w[data-now] {
+  background: var(--steel);
+  color: var(--steel-ink);
+}
+[data-theme="dark"] .w[data-now] {
+  background: #aebabd;
+  color: #14100c;
+}
+.w[data-sel][data-now] {
+  background: var(--pick);
+  color: var(--pick-ink);
+  box-shadow: inset 0 -4px var(--steel-ink);
+}
+.w[data-cut] {
+  color: var(--tape-dim);
+}
+/* One grease-pencil stroke through each removed word. */
+.w[data-cut]::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 50%;
+  height: 4px;
+  margin-top: -1px;
+  background: var(--grease-tape);
+  border-radius: 3px 1px 4px 1px / 4px 2px 3px 2px;
+  transform: rotate(-1.2deg);
+}
+.w[data-sel][data-cut]::after {
+  background: #a5150c;
+}
+.w[data-hit] {
+  box-shadow: inset 0 0 0 2px var(--pick);
+}
+.w[data-doubt] {
+  text-decoration: underline dotted var(--tape-dim);
+  text-underline-offset: 5px;
+}
+.joint {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  height: 100%;
+  padding: 0;
+}
+.joint i {
+  position: absolute;
+  inset: 0 3px;
+  background: var(--splice);
+  clip-path: polygon(62% 0, 100% 0, 38% 100%, 0 100%);
+}
+.joint:hover i,
+.joint[data-open] i {
+  inset: 0 1px;
+}
+.joint[data-ask] i {
+  background: var(--pick);
+}
+.joint[data-ask]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 7px;
+  height: 7px;
+  margin-left: 0;
+  border-radius: 50%;
+  background: var(--grease);
+  border: 1px solid var(--bench);
+}
+.gap {
+  position: absolute;
+  cursor: pointer;
+  color: var(--tape-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.gap span {
+  border-inline: 1px solid currentColor;
+  padding-inline: 5px;
+  height: 14px;
+  font-size: 11px;
+  line-height: 14px;
+}
+.gap:hover {
+  color: var(--tape-ink);
+}
+.gap[data-set] {
+  color: var(--pick);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+@media (forced-colors: active) {
+  .strip,
+  .leader {
+    border: 1px solid CanvasText;
+    forced-color-adjust: none;
+  }
+  .w[data-cut] {
+    text-decoration: line-through;
+  }
+  button,
+  [role="tab"],
+  [role="dialog"] {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+  button:disabled {
+    outline-color: GrayText;
+  }
+  [aria-pressed="true"],
+  [aria-selected="true"]:not(.w),
+  [data-checked] {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+  :focus-visible {
+    outline: 3px solid CanvasText !important;
+    outline-offset: 1px;
+  }
+  [aria-pressed="true"] *,
+  [aria-selected="true"]:not(.w) * {
+    color: inherit !important;
+  }
+  [role="switch"] > [data-checked] {
+    background: HighlightText !important;
+  }
+  .bg-steel-ink {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+@keyframes work {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(350%);
+  }
+}

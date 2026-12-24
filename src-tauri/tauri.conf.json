@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Wordsplice",
+  "version": "0.1.0",
+  "identifier": "app.wordsplice.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1443",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "Wordsplice",
+        "width": 1400,
+        "height": 880,
+        "minWidth": 900,
+        "minHeight": 600,
+        "decorations": false,
+        "center": true,
+        "visible": true,
+        "backgroundColor": "#E9DABB",
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,CalculateNativeWinOcclusion"
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'none'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "font-src": "'self'",
+        "img-src": "'self' data: blob:",
+        "connect-src": "ipc: http://ipc.localhost"
+      },
+      "devCsp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Waseem Anjum",
+    "copyright": "Copyright © 2026 Waseem Anjum",
+    "homepage": "https://fabwaseem.com/",
+    "license": "AGPL-3.0-only",
+    "licenseFile": "../LICENSE",
+    "category": "Productivity",
+    "resources": { "THIRD-PARTY.txt": "THIRD-PARTY.txt", "../LICENSE": "LICENSE.txt" },
+    "shortDescription": "Edit podcasts by editing the words",
+    "longDescription": "Import or record speech, turn it into words on this computer, and edit the sound by editing the text.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "fileAssociations": [{ "ext": ["wordsplice"], "name": "Wordsplice project", "role": "Editor" }],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": { "installMode": "currentUser" }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+[build]
+jobs = 1
+
+# whisper.cpp: build for any x64 CPU with AVX2 instead of only this machine's CPU.
+[env]
+GGML_NATIVE = "OFF"
+CMAKE_BUILD_PARALLEL_LEVEL = "1"
